@@ -1,6 +1,9 @@
 node_modules
 dist
 .work
+privado/
+*.pdf
+!public/amostra.pdf
 Tarot da Jhu.html
 grimorio-tarotdajhu.tar.gz
 *.local

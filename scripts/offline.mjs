@@ -7,7 +7,7 @@ const packages=['@fontsource-variable/manrope','@fontsource-variable/cormorant-g
 const licenses=packages.map(name=>name+'\n'+readFileSync('node_modules/'+name+'/LICENSE','utf8')).join('\n\n')
 writeFileSync('dist/licencas.txt',licenses)
 const encode=(path,type)=>'data:'+type+';base64,'+readFileSync('dist/'+path).toString('base64')
-const files={'luar.mp3':encode('luar.mp3','audio/mpeg')}
+const files={'luar.mp3':encode('luar.mp3','audio/mpeg'),'amostra.pdf':encode('amostra.pdf','application/pdf')}
 for(const folder of ['art','cards']){
   for(const item of readdirSync('dist/'+folder)){
     if(extname(item)==='.webp')files[folder+'/'+item]=encode(folder+'/'+item,'image/webp')

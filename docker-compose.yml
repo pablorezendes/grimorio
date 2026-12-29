@@ -7,6 +7,8 @@ services:
     image: grimorio-tarotdajhu:latest
     container_name: grimorio-tarotdajhu
     restart: unless-stopped
+    volumes:
+      - pesquisa:/var/lib/grimorio
     expose:
       - "80"
     healthcheck:
@@ -36,3 +38,6 @@ services:
 networks:
   proxy:
     external: true
+
+volumes:
+  pesquisa:

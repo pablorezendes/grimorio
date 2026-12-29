@@ -3,6 +3,7 @@ import { Heart, Search, PenLine, ChevronLeft, ChevronRight, Sun, Moon, Printer, 
 import { cards } from './data/cards'
 import { useApp, normalize, picture, today, formatDate } from './store'
 import { Dialog, Spark, Sigil } from './Visuals'
+import { SampleInvite } from './Workbook'
 
 export function SearchBox({value,onChange,placeholder,focus=false}:{value:string;onChange:(s:string)=>void;placeholder:string;focus?:boolean}){
   return <div className="search"><Search size={19}/><input aria-label={placeholder} placeholder={placeholder} value={value} autoFocus={focus} onChange={e=>onChange(e.target.value)}/>{value&&<button aria-label="Limpar busca" onClick={()=>onChange('')}><X size={17}/></button>}</div>
@@ -74,10 +75,24 @@ export function CardDetail({index}:{index:number}){
 }
 
 function Back(){
-  return <div className="card-back"><div><Spark/><Sigil size={84}/><Spark/></div></div>
+  return <span className="card-back" aria-hidden="true"><span><Spark/><Sigil size={84}/><Spark/></span></span>
 }
 function Flip({index,show}:{index:number;show:boolean}){
-  return <span className={'flip '+(show?'flipped':'')}><Back/><img src={picture(index)} alt=""/></span>
+  const [failure,setFailure]=useState<{index:number;retry:string|null}>()
+  if(!show)return <span className="flip"><Back/></span>
+
+  // A face visível independe da animação. Em caso de falha, tente outra vez sem o cache.
+  const name=cards[index].name
+  const original=picture(index)
+  const src=failure?.index===index?failure.retry:original
+  function recover(){
+    const retry=src===original&&!original.startsWith('data:')?original+'?retry='+Date.now():null
+    setFailure({index,retry})
+  }
+  return <span className="flip flipped">
+    {src?<img src={src} alt={name} width={504} height={864} onError={recover}/>:
+      <span className="card-error" role="status"><Spark size={20}/>{name}<small>Imagem indisponível</small>Abrir ficha</span>}
+  </span>
 }
 function draw(count:number){
   const rest=cards.map((_,i)=>i)
@@ -113,29 +128,26 @@ const spreads=[
   {name:'Dois caminhos',positions:['Caminho A','Caminho B','Ponto em comum'],hint:'O que posso aprender com cada escolha?'},
 ]
 export function Readings(){
-  const {inspect,setModal,write}=useApp()
-  const [method,setMethod]=useState(1)
-  const [q,setQ]=useState('')
-  const [dealt,setDealt]=useState<number[]>([])
-  const [open,setOpen]=useState<number[]>([])
+  const {inspect,setModal,write,table,setTable}=useApp()
+  const {method,question:q,dealt,open}=table
+  const patch=(changes:Partial<typeof table>)=>setTable(current=>({...current,...changes}))
   const spread=spreads[method]
   const complete=open.length===spread.positions.length
-  function restart(){setDealt([]);setOpen([])}
   return <div className="wrap page table-page">
     <div className="page-head"><div><div className="eyebrow"><Spark size={16}/>Prática de leitura</div>
       <h1>Mesa de tiragens</h1><p>Experimente uma pergunta aberta e observe como as cartas conversam.</p></div>
       <button className="btn" onClick={()=>setModal({type:'day'})}><Sun size={18}/>Carta do dia</button>
     </div>
     <div className="reading-table panel">
-      <div className="filters">{spreads.map((s,i)=><button key={s.name} aria-pressed={i===method} onClick={()=>{if(i!==method){setMethod(i);restart()}}}>{s.name}</button>)}</div>
+      <div className="filters">{spreads.map((s,i)=><button key={s.name} aria-pressed={i===method} onClick={()=>{if(i!==method)patch({method:i,dealt:[],open:[]})}}>{s.name}</button>)}</div>
       {dealt.length?<h2>{q.trim()||spread.hint}</h2>:
-        <label>Sua pergunta <span className="muted">(opcional)</span><input value={q} maxLength={160} placeholder={spread.hint} onChange={e=>setQ(e.target.value)}/></label>}
+        <label>Sua pergunta <span className="muted">(opcional)</span><input value={q} maxLength={160} placeholder={spread.hint} onChange={e=>patch({question:e.target.value})}/></label>}
       <div className="layout-spread">
         {spread.positions.map((pos,k)=>{
           const shown=open.includes(k)
           return <div key={pos}>
             <span>{pos}</span>
-            <button className="draw-card" disabled={!dealt.length} aria-label={(shown?'Estudar ':'Revelar ')+pos} onClick={()=>shown?inspect(dealt[k]):setOpen([...open,k])}>
+            <button className="draw-card" disabled={!dealt.length} aria-label={(shown?'Estudar ':'Revelar ')+pos} onClick={()=>shown?inspect(dealt[k]):patch({open:[...open,k]})}>
               {dealt.length?<Flip index={dealt[k]} show={shown}/>:<Back/>}
             </button>
             {shown&&<div className="appear"><h3>{cards[dealt[k]].name}</h3><p>{cards[dealt[k]].keywords.join(' · ')}</p></div>}
@@ -143,13 +155,14 @@ export function Readings(){
         })}
       </div>
       <div className="actions">{!dealt.length?
-        <button className="btn primary" onClick={()=>setDealt(draw(spread.positions.length))}><Layers size={18}/>Embaralhar e distribuir</button>:
+        <button className="btn primary" onClick={()=>patch({dealt:draw(spread.positions.length)})}><Layers size={18}/>Embaralhar e distribuir</button>:
         <>{complete?
           <button className="btn primary" onClick={()=>write({kind:'Tiragem',title:q.trim()||spread.hint,cards:dealt,positions:spread.positions})}><PenLine size={17}/>Salvar no diário</button>:
-          <button className="btn primary" onClick={()=>setOpen(dealt.map((_,i)=>i))}><Sparkles size={17}/>{spread.positions.length===1?'Revelar carta':'Revelar todas'}</button>}
-          <button className="btn" onClick={()=>{restart();setQ('')}}><RefreshCw size={16}/>Nova tiragem</button></>}
+          <button className="btn primary" onClick={()=>patch({open:dealt.map((_,i)=>i)})}><Sparkles size={17}/>{spread.positions.length===1?'Revelar carta':'Revelar todas'}</button>}
+          <button className="btn" onClick={()=>patch({open:[],dealt:[],question:''})}><RefreshCw size={16}/>Nova tiragem</button></>}
       </div>
       {dealt.length>0&&<p className="muted">{complete?'Toque em uma carta para estudar sua ficha.':'Escolha uma carta para virá-la.'}</p>}
     </div>
+    {complete&&<SampleInvite origin="tiragens"/>}
   </div>
 }

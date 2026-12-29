@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { House, BookOpen, GalleryVerticalEnd, Sparkles, Feather, Search, Volume2, VolumeX, ChevronDown } from 'lucide-react'
+import { House, BookOpen, GalleryVerticalEnd, Sparkles, Feather, NotebookTabs, Search, Volume2, VolumeX, ChevronDown } from 'lucide-react'
 import { Provider, asset, useApp } from './store'
 import { books } from './data/books'
 import { Sigil, Spark } from './Visuals'
@@ -8,15 +8,18 @@ import { Home, Journey } from './Home'
 import { BookView, LessonView } from './Study'
 import { Arcana, CardDetail, Daily, Readings } from './Arcana'
 import { Editor, Finder, Journal, Profile } from './Journal'
+import { Workbook } from './Workbook'
 import './style.css'
 import './pages.css'
+import './workbook.css'
 
 const links=[
   {id:'inicio',label:'Início',icon:House},
   {id:'jornada',label:'Jornada',icon:BookOpen},
   {id:'arcanos',label:'Arcanos',icon:GalleryVerticalEnd},
   {id:'tiragens',label:'Tiragens',icon:Sparkles},
-  {id:'diario',label:'Diário',icon:Feather}
+  {id:'diario',label:'Diário',icon:Feather},
+  {id:'caderno',label:'Caderno',icon:NotebookTabs}
 ]
 
 function Sound(){
@@ -78,6 +81,7 @@ function App(){
       {active==='arcanos'&&<Arcana/>}
       {active==='tiragens'&&<Readings/>}
       {active==='diario'&&<Journal/>}
+      {active==='caderno'&&<Workbook/>}
     </main>
     <footer className="wrap"><Spark size={14}/>Tarot da Jhu <span>·</span> Grimório de estudos</footer>
     {modal?.type==='card'&&<CardDetail key={modal.index} index={modal.index}/>}

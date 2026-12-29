@@ -8,12 +8,15 @@
 2. Em **Arcanos**, filtre as 78 cartas por grupo ou naipe, busque palavras-chave e marque favoritas. Cada ficha mostra a ilustração, leituras possíveis, correspondências e uma pergunta para reflexão.
 3. Em **Tiragens**, escolha uma carta, três cartas ou dois caminhos. Vire as cartas e guarde sua hipótese com as posições. A **Carta do dia** permanece disponível até o fim do dia local.
 4. Em **Diário**, volte aos registros para escrever uma revisão. Lições, fichas e registros têm opção de impressão ou salvamento em PDF pelo navegador.
+5. Em **[Caderno](https://grimorio.tarotdajhu.com.br/#/caderno)**, experimente o primeiro dia de **21 dias de Tarot**. Compare duas interpretações de O Louco, anote a sua no diário ou baixe a amostra gratuita em PDF preenchível. Se veio de uma tiragem, pode voltar às mesmas cartas enquanto mantiver a página aberta.
 
 As leituras são exercícios de interpretação simbólica. As correspondências herméticas são apresentadas como parte de uma tradição. O aplicativo separa essas leituras das fontes históricas e das anotações do estudante.
 
 ## Dados pessoais
 
 O diário, as favoritas, o nome e o progresso ficam no armazenamento local do navegador, sem cadastro ou sincronização remota. No perfil, exporte uma cópia JSON antes de mudar de dispositivo, apagar dados do navegador ou alternar entre o site e a versão portátil. A restauração substitui os dados atuais após confirmação. O arquivo contém as anotações em texto aberto.
+
+No site, ao abrir o exercício ou baixar o PDF, você pode responder a uma pesquisa opcional sobre o preço do caderno completo. A pesquisa registra somente a alternativa escolhida. Não há cadastro, pedido ou cobrança. O navegador guarda que você respondeu. A versão portátil inclui a amostra e funciona sem a pesquisa.
 
 ## Desenvolvimento
 

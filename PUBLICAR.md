@@ -21,8 +21,7 @@ Para atualizar uma instalação feita com Git, publique a revisão na branch `ma
 ```sh
 cd /srv/stack/grimorio &&
 git pull --ff-only origin main &&
-docker compose up -d --build --wait &&
-docker compose ps
+sh publicar.sh
 ```
 
 Confira o endereço conforme a seção 4. As etapas de envio de arquivo abaixo atendem instalações sem Git.
@@ -90,3 +89,22 @@ cd /srv/stack/grimorio && docker compose logs --tail=80 grimorio-tarotdajhu
 ```
 
 Se precisar tirar somente o grimório do ar, execute `cd /srv/stack/grimorio && docker compose stop grimorio-tarotdajhu`. Para reativá-lo, substitua `stop` por `start`.
+
+## 5. Conferir a amostra e consultar a pesquisa
+
+Abra [Caderno](https://grimorio.tarotdajhu.com.br/#/caderno), pratique o primeiro dia e confira se o PDF gratuito tem três páginas. Para testar a rota da pesquisa sem votar, use o comando abaixo. O código esperado é 405 porque a rota aceita apenas POST.
+
+```sh
+curl -s -o /dev/null -w '%{http_code}\n' https://grimorio.tarotdajhu.com.br/interesse/21-dias/1990/sim
+```
+
+Para consultar as contagens na VPS, execute
+
+```sh
+cd /srv/stack/grimorio &&
+docker compose exec -T grimorio-tarotdajhu sh -c 'sort /var/lib/grimorio/votos.log | uniq -c'
+```
+
+Cada linha mostra o total seguido da rota. O final `sim` indica interesse em pagar R$ 19,90 uma só vez, `menos` indica preferência por um valor menor e `gratis` indica preferência pelo conteúdo gratuito. Uma opção ausente recebeu zero respostas. As contagens medem interesse declarado. O navegador evita perguntar de novo após uma resposta, mas uma pessoa pode responder em outros dispositivos.
+
+O Nginx grava apenas o caminho da opção aceita no volume Docker `pesquisa`. O volume persiste nas atualizações normais com Compose. Não use `docker compose down -v` se quiser manter os dados. No ambiente de testes, o Playwright simula a resposta à pesquisa para evitar votos artificiais.

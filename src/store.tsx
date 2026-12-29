@@ -58,6 +58,8 @@ function useAppState() {
   const [problem,setProblem]=useState(false)
   const [modal,setModal]=useState<DialogState|null>(null)
   const [notice,setNotice]=useState('')
+  // Preserve the current table during the sample without storing an unsaved question.
+  const [table,setTable]=useState({method:1,question:'',dealt:[] as number[],open:[] as number[]})
   const timeout=useRef<number>(undefined)
   const say=(s:string)=>{
     clearTimeout(timeout.current)
@@ -79,7 +81,7 @@ function useAppState() {
   const resume=data.last&&!data.completed.includes(data.last)?data.last:allLessons.find(id=>!data.completed.includes(id))
   const finished=data.completed.length===allLessons.length
   useEffect(()=>{ document.documentElement.dataset.motion=data.motion?'on':'off' },[data.motion])
-  return {data,update,save,parseData,modal,setModal,close,say,notice,problem,inspect,write,star,resume,finished}
+  return {data,update,save,parseData,modal,setModal,close,say,notice,problem,inspect,write,star,resume,finished,table,setTable}
 }
 const Context=createContext<ReturnType<typeof useAppState>|null>(null)
 export const useApp=()=>useContext(Context)!

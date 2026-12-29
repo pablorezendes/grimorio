@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, S
 import { books } from './data/books'
 import { useApp, cover, asset, roman, pct, lessonUrl, allLessons } from './store'
 import { Constellation, Spark, Progress, Dust } from './Visuals'
+import { SampleInvite } from './Workbook'
 
 function BookCard({i}:{i:number}){
   const {data}=useApp()
@@ -77,6 +78,7 @@ export function Home(){
       <div className="separator"><i/><Spark size={18}/><i/></div>
     </section>
     <Shelf/>
+    <div className="wrap"><SampleInvite origin="inicio"/></div>
     <section className="wrap shortcuts">
       <div className="section-row"><h2><Spark size={27}/>Seu grimório</h2></div>
       <div className="shortcut-grid">

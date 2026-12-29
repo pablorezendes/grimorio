@@ -104,16 +104,34 @@ async function library(page) {
   await visible(heading(page, 'A origem dos baralhos'))
 }
 
+async function checkFace(slot, name) {
+  // Uma carta com o nome certo ainda pode estar coberta pelo verso.
+  await visible(slot)
+  assert.equal(await slot.locator('.card-back').count(), 0, 'O verso permaneceu após a revelação')
+  const face = slot.getByRole('img', { name, exact: true })
+  await face.scrollIntoViewIfNeeded()
+  const onTop = await face.evaluate(async img => {
+    await img.decode()
+    await Promise.all(img.closest('button').getAnimations({ subtree: true }).map(a => a.finished))
+    const { x, y, width, height } = img.getBoundingClientRect()
+    return img.naturalWidth > 0 && document.elementFromPoint(x + width / 2, y + height / 2) === img
+  })
+  assert.ok(onTop, 'A imagem de ' + name + ' precisa estar visível no centro da carta')
+}
+
 async function daily(page) {
   await link(page, 'Início').click()
   await button(page, 'Carta do dia').click()
   const day = dialog(page, 'Carta do dia')
+  await visible(day.locator('.card-back'))
   await button(day, 'Revelar carta').click()
   await visible(button(day, 'Registrar'))
   const name = await day.getByRole('heading').textContent()
+  await checkFace(button(day, 'Ver ficha da carta'), name)
   await page.reload()
   await button(page, 'Carta do dia').click()
   await visible(heading(day, name))
+  await checkFace(button(day, 'Ver ficha da carta'), name)
   await button(day, 'Registrar').click()
   const note = dialog(page, 'Anotação')
   assert.equal(await note.getByLabel('Título').inputValue(), 'Carta do dia · ' + name)
@@ -126,8 +144,17 @@ async function spread(page) {
   await button(page, 'Três cartas').click()
   await page.getByLabel(/Sua pergunta/).fill(question)
   await button(page, 'Embaralhar e distribuir').click()
+  const table = page.locator('.layout-spread')
+  assert.equal(await table.locator('.card-back').count(), 3)
   await button(page, 'Revelar Desafio').click()
+  assert.equal(await table.locator('.card-back').count(), 2)
+  await checkFace(button(table, 'Estudar Desafio'), await table.getByRole('heading').textContent())
   await button(page, 'Revelar todas').click()
+  const revealed = await table.getByRole('heading').allTextContents()
+  assert.equal(new Set(revealed).size, 3)
+  for (const [index, name] of revealed.entries()) {
+    await checkFace(table.getByRole('button').nth(index), name)
+  }
   await button(page, 'Salvar no diário').click()
   const note = dialog(page, 'Anotação')
   assert.equal(await note.getByLabel('Pergunta').inputValue(), question)
@@ -138,7 +165,7 @@ async function spread(page) {
   const entry = button(page, /Como posso organizar meu estudo/)
   await visible(entry)
   const cards = await entry.getByRole('img').evaluateAll(images => images.map(img => img.alt))
-  assert.equal(new Set(cards).size, 3)
+  assert.deepEqual(cards, revealed)
   await entry.click()
   await note.getByLabel('Revisão posterior').fill('O exercício ajudou.')
   await button(note, 'Salvar registro').click()
@@ -191,14 +218,71 @@ async function backup(page, browser) {
   await phone.reload()
   assert.deepEqual(JSON.parse(await exportData(phone, await profile(phone))), data)
   await button(modal, 'Fechar').click()
+  // A cópia restaurada traz as animações desligadas.
+  await button(phone, 'Carta do dia').click()
+  const day = dialog(phone, 'Carta do dia')
+  await checkFace(button(day, 'Ver ficha da carta'), await day.getByRole('heading').textContent())
+  await button(day, 'Fechar').click()
   await link(phone, 'Continuar jornada').click()
   await visible(heading(phone, 'A origem dos baralhos'))
+}
+
+async function workbook(_, browser) {
+  const page = await open(browser, 390)
+  const votes = []
+  // O teste nunca registra votos reais, mesmo ao verificar a instalação pública.
+  await page.route('**/interesse/**', async route => {
+    const req = route.request()
+    votes.push([new URL(req.url()).pathname, req.method(), req.postData(), req.headers()['x-grimorio'], req.headers().referer])
+    await route.fulfill({ status: 204 })
+  })
+  await link(page, 'Tiragens').click()
+  await button(page, 'Embaralhar e distribuir').click()
+  await button(page, 'Revelar todas').click()
+  const table = page.locator('.layout-spread')
+  const cards = await table.getByRole('heading').allTextContents()
+  assert.equal(cards.length, 3)
+  await link(page, 'Experimentar grátis').click()
+  await visible(heading(page, '21 dias de Tarot'))
+  const poll = page.getByRole('region', { name: 'Pesquisa opcional' })
+  assert.equal(await poll.count(), 0)
+  const [file] = await Promise.all([page.waitForEvent('download'), link(page, 'Baixar amostra').click()])
+  const pdf = await readFile(await file.path())
+  assert.ok(pdf.equals(await readFile(new URL('../public/amostra.pdf', import.meta.url))))
+  await button(page, 'Praticar o dia 1').click()
+  await button(page, 'Convite').click()
+  await visible(page.getByText(/Que detalhe sugere entusiasmo/))
+  await button(page, 'Alerta').click()
+  await visible(page.getByText(/O pé do viajante/))
+  await page.getByLabel(/O que muda se o latido/).fill('Anotação pessoal de teste')
+  await button(page, 'Salvar no diário').click()
+  await visible(button(page, 'Salvo no diário'))
+  assert.deepEqual(votes, [])
+  if (url.startsWith('file:')) {
+    assert.equal(await poll.count(), 0)
+  } else {
+    await button(poll, 'Só por menos').click()
+    await visible(poll.getByText(/Obrigada pela resposta/))
+    assert.deepEqual(votes, [['/interesse/21-dias/1990/menos', 'POST', null, 'caderno', undefined]])
+  }
+  await link(page, 'Voltar à tiragem').click()
+  await visible(button(table, 'Estudar Desafio'))
+  assert.deepEqual(await table.getByRole('heading').allTextContents(), cards)
+  await link(page, 'Diário').click()
+  await page.reload()
+  await button(page, /Dia 1 · O salto do cão/).click()
+  assert.match(await page.getByLabel('Observações e interpretação').inputValue(), /Anotação pessoal de teste/)
+  await button(dialog(page, 'Anotação'), 'Fechar').click()
+  await link(page, 'Caderno').click()
+  await button(page, 'Praticar o dia 1').click()
+  if (!url.startsWith('file:')) await visible(poll.getByText(/Obrigada pela resposta/))
+  await page.close()
 }
 
 const browser = await launch()
 try {
   const page = await open(browser, 1440)
-  for (const test of [study, library, daily, spread, backup]) {
+  for (const test of [study, library, daily, spread, backup, workbook]) {
     await test(page, browser)
     console.log('OK', test.name)
   }

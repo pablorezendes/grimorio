@@ -13,6 +13,7 @@ const files = [
   'index.html', 'scripts/offline.mjs',
   'src/main.tsx', 'src/store.tsx', 'src/Home.tsx', 'src/Study.tsx',
   'src/Arcana.tsx', 'src/Journal.tsx', 'src/Visuals.tsx',
+  'src/Workbook.tsx', 'src/workbook.css', 'public/amostra.pdf', 'public/art/capa.webp',
   'src/style.css', 'src/pages.css', 'src/data/books.ts', 'src/data/cards.ts',
   'public/estrela.svg', 'public/luar.mp3', 'public/robots.txt', 'public/sitemap.xml',
   'public/art/noite.webp', ...numbered('public/art/ceu-', 3), ...numbered('public/art/livro-', 12),
