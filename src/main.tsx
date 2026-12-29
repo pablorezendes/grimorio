@@ -9,6 +9,7 @@ import { BookView, LessonView } from './Study'
 import { Arcana, CardDetail, Daily, Readings } from './Arcana'
 import { Editor, Finder, Journal, Profile } from './Journal'
 import { Workbook } from './Workbook'
+import { Privacy, useVisits } from './Metricas'
 import './style.css'
 import './pages.css'
 import './workbook.css'
@@ -65,6 +66,7 @@ function App(){
   const [,route,b,l]=hash.split('/')
   const i=Number(b)-1,j=Number(l)-1
   const active=links.find(link=>link.id===route)?.id||'inicio'
+  useVisits(active)
   useEffect(()=>{
     function change(){navigate(location.hash);close();window.scrollTo(0,0)}
     window.addEventListener('hashchange',change)
@@ -83,7 +85,7 @@ function App(){
       {active==='diario'&&<Journal/>}
       {active==='caderno'&&<Workbook/>}
     </main>
-    <footer className="wrap"><Spark size={14}/>Tarot da Jhu <span>·</span> Grimório de estudos</footer>
+    <footer className="wrap"><Spark size={14}/>Tarot da Jhu <span>·</span> Grimório de estudos<Privacy key={hash}/></footer>
     {modal?.type==='card'&&<CardDetail key={modal.index} index={modal.index}/>}
     {modal?.type==='day'&&<Daily/>}
     {modal?.type==='entry'&&<Editor item={modal.item}/>}

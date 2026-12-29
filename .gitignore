@@ -17,3 +17,5 @@ grimorio-tarotdajhu.tar.gz
 *.key
 *.dat
 *.wav
+*.sqlite*
+acesso-painel.txt

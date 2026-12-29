@@ -2,9 +2,10 @@ import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, Download, Feather, Share2 } from 'lucide-react'
 import { Spark } from './Visuals'
 import { asset, newEntry, picture, useApp } from './store'
+import { sendVote, sitePublicado, startPractice, waitForVisitor } from './Metricas'
 
 const sampleUrl='https://grimorio.tarotdajhu.com.br/#/caderno'
-const pdf=window.offlineAssets?.['amostra.pdf']||'./amostra.pdf?v=1'
+const pdf=sitePublicado?'/api/amostra':asset('amostra.pdf')
 const pollKey='tarot-da-jhu.interesse.21-dias.1990'
 const options=[
   ['sim','Sim, eu pagaria'],
@@ -21,11 +22,7 @@ function Interest(){
     if(status==='busy')return
     setStatus('busy')
     try{
-      const response=await fetch('./interesse/21-dias/1990/'+id,{
-        method:'POST',headers:{'X-Grimorio':'caderno'},credentials:'omit',
-        referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000),
-      })
-      if(response.status!==204)throw Error('Resposta não registrada')
+      await sendVote(id)
       try{localStorage.setItem(pollKey,'1')}catch{/* Storage is optional. */}
       setStatus('done')
     }catch{setStatus('error')}
@@ -37,7 +34,7 @@ function Interest(){
       <h2>Você pagaria R$ 19,90 uma única vez pelas 21 práticas?</h2>
       <p>Estamos testando o preço do caderno completo. Sua resposta não gera pedido nem cobrança.</p>
       <div className="actions">{options.map(([id,name])=><button key={id} className="btn" disabled={status==='busy'} onClick={()=>vote(id)}>{name}</button>)}</div>
-      <small role="status">{status==='error'?'A resposta não foi registrada. Tente novamente quando estiver online.':status==='busy'?'Registrando sua resposta…':'Só a opção escolhida vai para a pesquisa. Sua anotação fica neste navegador.'}</small>
+      <small role="status">{status==='error'?'A resposta não foi registrada. Tente novamente quando estiver online.':status==='busy'?'Registrando sua resposta…':'Com a medição ativa, um código aleatório evita votos repetidos. Sua anotação fica neste navegador.'}</small>
     </>}
   </section>
 }
@@ -113,6 +110,7 @@ export function Workbook(){
     }catch(e){if(!(e instanceof Error&&e.name==='AbortError'))showUrl(true)}
   }
   function begin(){
+    if(!started)startPractice()
     start(true)
     requestAnimationFrame(()=>{
       sample.current?.focus({preventScroll:true})
@@ -133,7 +131,7 @@ export function Workbook(){
         <p>Como transformar o que você vê em uma leitura? Comece com uma carta, compare duas interpretações e escreva a sua.</p>
         <div className="actions">
           <button className="btn primary" onClick={begin}><BookOpen size={18}/>{started?'Voltar à prática':'Praticar o dia 1'}</button>
-          <a className="btn" href={pdf} download="Tarot-da-Jhu-Amostra.pdf" onClick={()=>download(true)}><Download size={18}/>Baixar amostra</a>
+          <a className="btn" href={pdf} referrerPolicy="no-referrer" download="Tarot-da-Jhu-Amostra.pdf" onClick={e=>{waitForVisitor(e);download(true)}}><Download size={18}/>Baixar amostra</a>
         </div>
         <small>Primeiro dia gratuito · Sem cadastro · PDF para preencher ou imprimir</small>
       </div>

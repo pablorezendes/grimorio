@@ -5,6 +5,12 @@
 !package-lock.json
 !tsconfig.json
 !vite.config.ts
+!vite.admin.ts
+!admin/index.html
+!server/*.mjs
+!src/admin/*.ts
+!src/admin/*.tsx
+!src/admin/*.css
 !index.html
 !scripts/offline.mjs
 !src/*.tsx

@@ -4,7 +4,10 @@
   "scripts": {
     "test": "node tests/smoke.mjs",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
+    "build": "tsc --noEmit && vite build && vite build --config vite.admin.ts && node scripts/offline.mjs",
+    "test:painel": "node --test tests/metrics.test.mjs tests/api.test.mjs",
+    "test:interface": "node tests/admin.mjs",
+    "acesso": "node scripts/acesso.mjs",
     "preview": "vite preview",
     "pacote": "node scripts/pacote.mjs"
   },

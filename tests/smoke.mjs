@@ -37,7 +37,7 @@ const dialog = (page, name) => page.getByRole('dialog', { name, exact: true })
 const visible = locator => locator.waitFor({ state: 'visible' })
 const errors = []
 
-async function open(browser, width) {
+async function open(browser, width, events = []) {
   // Um contexto novo por dispositivo mantém o armazenamento de uso real intacto.
   const page = await browser.newPage({ viewport: { width, height: 900 }, locale: 'pt-BR' })
   page.setDefaultTimeout(8000)
@@ -45,6 +45,23 @@ async function open(browser, width) {
   if (url.startsWith('file:')) {
     page.on('request', request => {
       if (/^https?:/.test(request.url())) errors.push('Recurso externo na edição portátil: ' + request.url())
+    })
+  } else {
+    // Os testes não devem registrar visitas ou downloads, mesmo em um domínio público.
+    await page.route('**/api/eventos/**', async route => {
+      const req = route.request()
+      events.push([new URL(req.url()).pathname, req.method(), req.postData(), req.headers()['x-grimorio'], req.headers().referer])
+      await route.fulfill({ status: 204 })
+    })
+    await page.route('**/api/amostra*', route => route.fulfill({
+      body: sampleBytes, contentType: 'application/pdf',
+      headers: { 'Content-Disposition': 'attachment; filename="Tarot-da-Jhu-Amostra.pdf"' },
+    }))
+    await page.route('**/api/privacidade/**', async route => {
+      const disabled = route.request().url().endsWith('/desativar')
+      await route.fulfill({ status: 204, headers: {
+        'Set-Cookie': disabled ? 'jhu_privado=1; Path=/' : 'jhu_privado=; Max-Age=0; Path=/',
+      } })
     })
   }
   page.on('response', response => {
@@ -228,7 +245,8 @@ async function backup(page, browser) {
 }
 
 async function workbook(_, browser) {
-  const page = await open(browser, 390)
+  const events = []
+  const page = await open(browser, 390, events)
   const votes = []
   // O teste nunca registra votos reais, mesmo ao verificar a instalação pública.
   await page.route('**/interesse/**', async route => {
@@ -246,9 +264,17 @@ async function workbook(_, browser) {
   await visible(heading(page, '21 dias de Tarot'))
   const poll = page.getByRole('region', { name: 'Pesquisa opcional' })
   assert.equal(await poll.count(), 0)
-  const [file] = await Promise.all([page.waitForEvent('download'), link(page, 'Baixar amostra').click()])
+  const sampleLink = link(page, 'Baixar amostra')
+  const measured = await sampleLink.getAttribute('href') === '/api/amostra'
+  if (measured) {
+    // Downloads nativos do Chrome ignoram page.route. Só neste teste usamos
+    // o Content-Disposition da resposta simulada para disparar o download.
+    assert.equal(await sampleLink.getAttribute('download'), 'Tarot-da-Jhu-Amostra.pdf')
+    await sampleLink.evaluate(a => a.removeAttribute('download'))
+  }
+  const [file] = await Promise.all([page.waitForEvent('download'), sampleLink.click()])
   const pdf = await readFile(await file.path())
-  assert.ok(pdf.equals(await readFile(new URL('../public/amostra.pdf', import.meta.url))))
+  assert.ok(pdf.equals(sampleBytes))
   await button(page, 'Praticar o dia 1').click()
   await button(page, 'Convite').click()
   await visible(page.getByText(/Que detalhe sugere entusiasmo/))
@@ -265,6 +291,16 @@ async function workbook(_, browser) {
     await visible(poll.getByText(/Obrigada pela resposta/))
     assert.deepEqual(votes, [['/interesse/21-dias/1990/menos', 'POST', null, 'caderno', undefined]])
   }
+  if (measured) {
+    assert.deepEqual(events, ['visit', 'sample', 'practice'].map(type => [
+      '/api/eventos/' + type, 'POST', null, 'caderno', undefined,
+    ]))
+    await button(page, 'Privacidade').click()
+    const privacy = dialog(page, 'Privacidade')
+    await button(privacy, 'Desativar medição').click()
+    await visible(button(privacy, 'Reativar medição'))
+    await button(privacy, 'Fechar').click()
+  } else assert.deepEqual(events, [])
   await link(page, 'Voltar à tiragem').click()
   await visible(button(table, 'Estudar Desafio'))
   assert.deepEqual(await table.getByRole('heading').allTextContents(), cards)
@@ -276,9 +312,20 @@ async function workbook(_, browser) {
   await link(page, 'Caderno').click()
   await button(page, 'Praticar o dia 1').click()
   if (!url.startsWith('file:')) await visible(poll.getByText(/Obrigada pela resposta/))
+  if (measured) {
+    assert.equal(events.length, 3, 'A medição deve continuar desativada após recarregar')
+    await button(page, 'Privacidade').click()
+    const privacy = dialog(page, 'Privacidade')
+    await Promise.all([
+      page.waitForRequest('**/api/eventos/visit'),
+      button(privacy, 'Reativar medição').click(),
+    ])
+    await visible(button(privacy, 'Desativar medição'))
+  }
   await page.close()
 }
 
+const sampleBytes = await readFile(new URL('../public/amostra.pdf', import.meta.url))
 const browser = await launch()
 try {
   const page = await open(browser, 1440)

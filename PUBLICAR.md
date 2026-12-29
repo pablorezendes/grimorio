@@ -68,7 +68,7 @@ Use a mesma conta do envio, com permissão para usar o Docker e criar a pasta em
 )
 ```
 
-A imagem compila o projeto com Node.js 22 e serve apenas `dist` pelo Nginx. O Traefik redireciona HTTP para HTTPS e solicita o certificado do subdomínio. Para atualizar, repita os passos 2 e 3.
+O Nginx serve a interface compilada e encaminha as requisições de dados ao serviço interno `painel`. A API em Node.js 22 não publica portas. O Traefik redireciona HTTP para HTTPS e solicita o certificado do subdomínio. Para atualizar, repita os passos 2 e 3.
 
 ## 4. Verificar o resultado
 
@@ -90,21 +90,30 @@ cd /srv/stack/grimorio && docker compose logs --tail=80 grimorio-tarotdajhu
 
 Se precisar tirar somente o grimório do ar, execute `cd /srv/stack/grimorio && docker compose stop grimorio-tarotdajhu`. Para reativá-lo, substitua `stop` por `start`.
 
-## 5. Conferir a amostra e consultar a pesquisa
+## 5. Painel administrativo
 
-Abra [Caderno](https://grimorio.tarotdajhu.com.br/#/caderno), pratique o primeiro dia e confira se o PDF gratuito tem três páginas. Para testar a rota da pesquisa sem votar, use o comando abaixo. O código esperado é 405 porque a rota aceita apenas POST.
+Abra o [painel de resultados](https://grimorio.tarotdajhu.com.br/admin/). Cole a chave da administração e escolha **Entrar no painel**. A sessão vale até 12 horas e expira quando a API reinicia. Use **Sair** ao terminar.
+
+### Primeiro acesso em uma instalação nova
+
+Com a nova versão no ar, execute `npm run acesso` no computador de administração, na pasta do projeto. O comando cria a chave em `privado/acesso-painel.txt`, envia seu verificador via HTTPS e mostra a referência temporária da solicitação. Esse arquivo é privado. Não envie o conteúdo ao GitHub nem por mensagem.
+
+Na VPS, em `/srv/stack/grimorio`, execute o comando `sh ativar.sh` com a referência gerada no seu computador. Confirme apenas uma solicitação que você iniciou. A referência expira em 15 minutos e não serve para entrar no painel. A ativação fecha o cadastro inicial. Se precisar substituir a chave, use `sh ativar.sh renovar` diretamente na VPS em um terminal privado e guarde a nova chave. Isso invalida a chave anterior e as sessões abertas.
+
+### Como acompanhar os resultados
+
+Escolha **Hoje**, **7 dias**, **30 dias**, **90 dias** ou **Tudo**. Os números atualizam a cada minuto enquanto a página estiver visível. Passe o mouse pelo gráfico diário ou use as setas. Para consultar os registros agregados, abra **Dados por dia** ou **Exportar CSV**. O CSV usa ponto e vírgula como separador.
+
+- Visitantes e pessoas que baixaram contam navegadores distintos no período. Um aparelho pode ser compartilhado e uma pessoa pode usar mais de um navegador. Os totais do período não são a soma das contagens diárias.
+- Downloads medem envios do PDF e incluem repetições. Não confirmam leitura ou salvamento. Pessoas que desativaram a medição ficam fora das contagens automáticas.
+- O interesse é o número de respostas afirmativas dividido por todas as respostas voluntárias. Ele não comprova vendas. Os votos sem data do sistema anterior aparecem apenas em **Tudo**. O histórico diário de visitas e downloads começa na ativação da nova versão.
+
+Teste as rotas sem criar eventos. Os resultados esperados são 401 para o resumo sem sessão, 200 para os cabeçalhos do PDF e 405 para uma tentativa de consultar a rota de votação com GET.
 
 ```sh
+curl -s -o /dev/null -w '%{http_code}\n' -H 'X-Grimorio: painel' 'https://grimorio.tarotdajhu.com.br/api/admin/resumo?dias=7'
+curl -fsSI https://grimorio.tarotdajhu.com.br/api/amostra
 curl -s -o /dev/null -w '%{http_code}\n' https://grimorio.tarotdajhu.com.br/interesse/21-dias/1990/sim
 ```
 
-Para consultar as contagens na VPS, execute
-
-```sh
-cd /srv/stack/grimorio &&
-docker compose exec -T grimorio-tarotdajhu sh -c 'sort /var/lib/grimorio/votos.log | uniq -c'
-```
-
-Cada linha mostra o total seguido da rota. O final `sim` indica interesse em pagar R$ 19,90 uma só vez, `menos` indica preferência por um valor menor e `gratis` indica preferência pelo conteúdo gratuito. Uma opção ausente recebeu zero respostas. As contagens medem interesse declarado. O navegador evita perguntar de novo após uma resposta, mas uma pessoa pode responder em outros dispositivos.
-
-O Nginx grava apenas o caminho da opção aceita no volume Docker `pesquisa`. O volume persiste nas atualizações normais com Compose. Não use `docker compose down -v` se quiser manter os dados. No ambiente de testes, o Playwright simula a resposta à pesquisa para evitar votos artificiais.
+O volume Docker `metricas` contém os bancos SQLite de acesso e métricas. O volume `pesquisa` é montado somente para leitura dos votos antigos. As atualizações preservam os dois volumes. Não use `docker compose down -v` se quiser conservar os dados. Mantenha cópias protegidas dos volumes com a API parada ou use o mecanismo de backup do SQLite.

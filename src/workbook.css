@@ -97,3 +97,11 @@
 }
 @media(max-width:360px){nav a{font-size:9.5px}}
 @media print{.sample-invite,.interest{display:none!important}}
+
+footer:has(.privacy-link){flex-wrap:wrap;row-gap:3px}
+.privacy-link{color:var(--soft);min-height:40px;padding:0 7px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aabfc866}
+.privacy-link:hover{color:var(--bright)}
+.metrics-preferences p{margin:14px 0}
+.metrics-preferences p[role=status]{color:var(--teal);font-weight:650}
+.metrics-preferences p[role=alert]{color:#ffbdad}
+@media(max-width:435px){.privacy-link{flex-basis:100%}}

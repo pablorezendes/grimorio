@@ -1,0 +1,76 @@
+.charts{
+  --charts-lilac:#bcaaf4;
+  width:100%;min-width:0;min-height:390px;height:100%;
+  container-type:inline-size;display:flex;flex-direction:column;
+  padding:24px clamp(17px,2vw,28px);font:500 13px/1.45 Manrope,Arial,sans-serif;
+  color:var(--ivory);font-variant-numeric:tabular-nums;
+}
+.charts h2{font:600 29px/1.15 var(--serif);letter-spacing:-.02em;margin:0}
+.charts button{display:flex;align-items:center;justify-content:center;background:none;border:none;padding:0;font:inherit;color:inherit}
+.charts button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.charts-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+.charts-heading,.charts-calendar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.charts-calendar{font-size:12px;color:var(--soft);gap:6px}
+.charts-calendar time{min-width:117px;text-align:center}
+.charts-calendar button{width:31px;height:31px;color:var(--bright);border-radius:50%;border:1px solid var(--line)}
+.charts-calendar button:hover:not(:disabled){background:#deb46d14;border-color:var(--gold)}
+.charts-calendar button:disabled{opacity:.42}
+.charts-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;gap:10px}
+.charts-metrics button{align-items:flex-start;flex-direction:column;border-radius:8px;gap:4px;transition:opacity .2s}
+.charts-metrics button span{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--soft)}
+.charts-metrics button:not(:disabled):hover span{text-decoration:underline;text-underline-offset:4px}
+.charts-metrics button[aria-pressed=false]{opacity:.55}
+.charts-metrics button[aria-pressed=false] i{background:none;box-shadow:inset 0 0 0 1px currentColor}
+.charts-metrics strong{font-size:23px;letter-spacing:-.03em;line-height:1.3;font-weight:650}
+.charts-empty,.charts-area{flex:1;display:flex;min-height:166px}
+.charts-empty{margin-top:22px;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--gold);gap:10px;position:relative;background:radial-gradient(ellipse,#1a3d434d,transparent 72%)}
+.charts-empty:before,.charts-empty:after{content:'';position:absolute;left:0;width:100%;height:1px;top:12%;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.charts-empty:after{top:88%}
+.charts-empty p,.charts-answers p,.charts-answers small{color:var(--muted);font-size:13px;margin:0}
+.charts-area{margin:28px 17px 28px 0;color:var(--muted);font-size:11px}
+.charts-axis{display:flex;justify-content:space-between;align-items:flex-end;flex-direction:column;margin:-8px 16px -8px 0}
+.charts-plot{flex:1;min-width:0;position:relative}
+.charts-grid,.charts-graph,.charts-cursor,.charts-plot input.charts-range{position:absolute;inset:0;width:100%;height:100%}
+.charts-grid{height:0;border-top:1px dashed #cadae224}
+.charts-grid:last-of-type{border-top-style:solid}
+.charts-graph{overflow:visible;pointer-events:none}
+.charts-cursor{width:1px;background:linear-gradient(180deg,#d4e6fa22,#d4e6fa80 50%,#d4e6fa25)}
+.charts-plot input.charts-range{margin:0;padding:0;cursor:crosshair;opacity:0;touch-action:pan-y}
+.charts-plot:has(.charts-range:focus-visible){outline:2px solid var(--teal);outline-offset:7px}
+.charts-dates,.charts-bars span{position:absolute;top:calc(100% + 14px);left:0;width:100%}
+.charts-dates span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.charts-narrow{display:none}
+.charts-bars{position:absolute;inset:0;display:flex}
+.charts-bars>div{flex:1;min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center;text-align:center}
+.charts-bars i{width:min(48%,64px);background:linear-gradient(to top,transparent -25%,currentColor);border-radius:5px 5px 0 0;border-top:2px solid currentColor}
+.charts-answers p{margin-top:4px}
+.charts-ring{width:152px;height:152px;position:relative;margin:13px auto;display:grid;place-items:center;flex-grow:1}
+.charts-ring svg{display:block;width:152px;height:152px}
+.charts-ring circle{transition:opacity .25s ease}
+.charts-ring>div{position:absolute;text-align:center;pointer-events:none;color:var(--soft);font-size:11px;white-space:nowrap}
+.charts-ring strong{display:block;color:var(--ivory);font-size:25px;line-height:1.3;letter-spacing:-.035em;font-weight:650}
+.charts-options{display:flex;flex-direction:column}
+.charts-options button{justify-content:flex-start;width:100%;min-height:33px;gap:10px;text-align:left}
+.charts-options button+button{border-top:1px solid #c1d7e214}
+.charts-options button span{color:var(--soft)}
+.charts-options button span:last-child{text-align:right;min-width:53px;font-size:12px;color:var(--muted)}
+.charts-options button:hover:not(:disabled) span,.charts-options button[aria-pressed=true] span{color:var(--bright)}
+.charts-options b{margin-left:auto;font-weight:700}
+.charts-answers small{font-size:11px;margin-top:6px}
+@container (max-width:430px){
+  .charts-dates{display:none}
+  .charts-narrow{display:block}
+  .charts-metrics{gap:5px;margin-top:16px}
+  .charts-metrics strong{font-size:20px}
+  .charts-calendar{justify-content:space-between}
+  .charts-axis{margin-right:12px}
+}
+@container (max-width:345px){
+  .charts h2{font-size:26px}
+  .charts-calendar{width:100%;justify-content:center}
+  .charts-calendar button{width:34px;height:34px}
+  .charts-metrics button span{gap:5px;font-size:11px}
+  .charts-metrics .charts-dot{width:6px;height:6px}
+  .charts-area{margin:21px 13px 26px 0;font-size:10px}
+  .charts-options button{font-size:12px;gap:7px;min-height:39px}
+}

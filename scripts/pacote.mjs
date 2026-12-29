@@ -10,7 +10,10 @@ const numbered = (prefix, count) => Array.from({ length: count }, (_, i) => pref
 const files = [
   'Dockerfile', '.dockerignore', 'docker-compose.yml', 'nginx.conf',
   'package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts',
-  'index.html', 'scripts/offline.mjs',
+  'index.html', 'scripts/offline.mjs', 'vite.admin.ts', 'admin/index.html',
+  'src/Metricas.tsx', 'src/admin/main.tsx', 'src/admin/admin.css', 'src/admin/Charts.tsx',
+  'src/admin/charts.css', 'src/admin/types.ts', 'server/api.mjs', 'server/metrics.mjs',
+  'server/access.mjs', 'server/approve.mjs', 'publicar.sh', 'ativar.sh',
   'src/main.tsx', 'src/store.tsx', 'src/Home.tsx', 'src/Study.tsx',
   'src/Arcana.tsx', 'src/Journal.tsx', 'src/Visuals.tsx',
   'src/Workbook.tsx', 'src/workbook.css', 'public/amostra.pdf', 'public/art/capa.webp',

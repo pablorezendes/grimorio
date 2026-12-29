@@ -1,14 +1,38 @@
 name: grimorio-tarotdajhu
 
 services:
+  painel:
+    image: grimorio-painel:latest
+    build:
+      context: .
+      target: painel
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    networks: [interno]
+    labels:
+      - "traefik.enable=false"
+    volumes:
+      - metricas:/dados
+      - pesquisa:/legado:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      timeout: 4s
+      retries: 4
+      start_period: 8s
+
   grimorio-tarotdajhu:
     build:
       context: .
     image: grimorio-tarotdajhu:latest
     container_name: grimorio-tarotdajhu
     restart: unless-stopped
-    volumes:
-      - pesquisa:/var/lib/grimorio
+    depends_on:
+      painel:
+        condition: service_healthy
     expose:
       - "80"
     healthcheck:
@@ -19,6 +43,7 @@ services:
       start_period: 5s
     networks:
       - proxy
+      - interno
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
@@ -36,8 +61,11 @@ services:
       - "traefik.http.middlewares.grimorio-tarotdajhu-redirect.redirectscheme.permanent=true"
 
 networks:
+  interno:
+    internal: true
   proxy:
     external: true
 
 volumes:
   pesquisa:
+  metricas:
