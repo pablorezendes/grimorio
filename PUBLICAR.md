@@ -1,6 +1,6 @@
 # Publicar o grimório
 
-O endereço é [grimorio.tarotdajhu.com.br](https://grimorio.tarotdajhu.com.br/). O projeto Compose, a imagem e o contêiner usam o nome `grimorio-tarotdajhu`. Todos os comandos da VPS usam a pasta exclusiva `/srv/stack/grimorio-tarotdajhu`.
+O endereço é [grimorio.tarotdajhu.com.br](https://grimorio.tarotdajhu.com.br/). O projeto Compose, a imagem e o contêiner usam o nome `grimorio-tarotdajhu`. Todos os comandos da VPS usam a pasta exclusiva `/srv/stack/grimorio`.
 
 ## Publicar pelo GitHub
 
@@ -8,9 +8,9 @@ Na primeira instalação, use o repositório público e um diretório novo na VP
 
 ```sh
 cd /srv/stack &&
-docker network inspect traefik >/dev/null &&
-git clone https://github.com/pablorezendes/grimorio.git grimorio-tarotdajhu &&
-cd grimorio-tarotdajhu &&
+docker network inspect proxy >/dev/null &&
+git clone https://github.com/pablorezendes/grimorio.git grimorio &&
+cd grimorio &&
 docker compose config --quiet &&
 docker compose up -d --build --wait &&
 docker compose ps
@@ -19,7 +19,7 @@ docker compose ps
 Para atualizar uma instalação feita com Git, publique a revisão na branch `main` e execute na VPS.
 
 ```sh
-cd /srv/stack/grimorio-tarotdajhu &&
+cd /srv/stack/grimorio &&
 git pull --ff-only origin main &&
 docker compose up -d --build --wait &&
 docker compose ps
@@ -31,7 +31,7 @@ Confira o endereço conforme a seção 4. As etapas de envio de arquivo abaixo a
 
 Na zona DNS de `tarotdajhu.com.br`, confira se o registro A de `grimorio` aponta para o IPv4 público da VPS. Se houver um registro AAAA para esse subdomínio, confira também o IPv6. Mantenha os registros do domínio principal e de `www` como estão.
 
-A configuração usa o Traefik existente, a rede externa `traefik`, os pontos de entrada `web` e `websecure` e o resolvedor de certificados `le`. O Nginx escuta na porta 80 da rede Docker. O Compose não publica portas na VPS.
+A configuração usa o Traefik existente, a rede externa `proxy`, os pontos de entrada `web` e `websecure` e o resolvedor de certificados `le`. O Nginx escuta na porta 80 da rede Docker. O Compose não publica portas na VPS.
 
 ## 2. Enviar pelo PowerShell local
 
@@ -58,9 +58,9 @@ Use a mesma conta do envio, com permissão para usar o Docker e criar a pasta em
   set -eu
   pacote="$HOME/grimorio-tarotdajhu.tar.gz"
   test -s "$pacote"
-  docker network inspect traefik >/dev/null
-  mkdir -p /srv/stack/grimorio-tarotdajhu
-  cd /srv/stack/grimorio-tarotdajhu
+  docker network inspect proxy >/dev/null
+  mkdir -p /srv/stack/grimorio
+  cd /srv/stack/grimorio
   tar -xzf "$pacote"
   docker compose config --quiet
   docker compose up -d --build grimorio-tarotdajhu
@@ -86,7 +86,7 @@ Confira o redirecionamento para HTTPS na primeira resposta e o código 200 na se
 Para consultar os registros do grimório, use o bloco abaixo.
 
 ```sh
-cd /srv/stack/grimorio-tarotdajhu && docker compose logs --tail=80 grimorio-tarotdajhu
+cd /srv/stack/grimorio && docker compose logs --tail=80 grimorio-tarotdajhu
 ```
 
-Se precisar tirar somente o grimório do ar, execute `cd /srv/stack/grimorio-tarotdajhu && docker compose stop grimorio-tarotdajhu`. Para reativá-lo, substitua `stop` por `start`.
+Se precisar tirar somente o grimório do ar, execute `cd /srv/stack/grimorio && docker compose stop grimorio-tarotdajhu`. Para reativá-lo, substitua `stop` por `start`.
