@@ -1,0 +1,255 @@
+Tarot da Jhu
+Ilustrações da biblioteca de arcanos
+
+Rider–Waite–Smith
+Primeira publicação em 1909 por Rider & Company
+Ilustrações de Pamela Colman Smith (1878–1951)
+Concepção de Arthur Edward Waite (1857–1942)
+
+O Wikimedia Commons identifica as ilustrações históricas desta coleção como
+obras de domínio público (PD-old-70). A ficha de O Louco data a imagem de 1910.
+https://creativecommons.org/publicdomain/mark/1.0/deed.pt-br
+
+Coleção Geldard, preparada e publicada por YarnSpinnerTool no Wikimedia Commons
+https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)
+
+Arquivos JPEG de 720 px obtidos no acervo de mixvlad, convertidos para WebP
+em 504 × 864 px, preservando o desenho e os títulos originais em inglês.
+https://github.com/mixvlad/TarotCards/tree/main/tarot/rider-waite/720px
+https://github.com/mixvlad/TarotCards/blob/main/tarot/rider-waite/metadata.json
+
+Fontes por carta
+
+0.webp — O Louco
+https://commons.wikimedia.org/wiki/File%3AThe_Fool_%28Rider-Waite_Smith_tarot_deck%29.png
+
+1.webp — O Mago
+https://commons.wikimedia.org/wiki/File%3AThe_Magician_%28Rider-Waite_Smith_tarot_deck%29.png
+
+2.webp — A Sacerdotisa
+https://commons.wikimedia.org/wiki/File%3AThe_High_Priestess_%28Rider-Waite_Smith_tarot_deck%29.png
+
+3.webp — A Imperatriz
+https://commons.wikimedia.org/wiki/File%3AThe_Empress_%28Rider-Waite_Smith_tarot_deck%29.png
+
+4.webp — O Imperador
+https://commons.wikimedia.org/wiki/File%3AThe_Emperor_%28Rider-Waite_Smith_tarot_deck%29.png
+
+5.webp — O Hierofante
+https://commons.wikimedia.org/wiki/File%3AThe_Hierophant_%28Rider-Waite_Smith_tarot_deck%29.png
+
+6.webp — Os Enamorados
+https://commons.wikimedia.org/wiki/File%3AThe_Lovers_%28Rider-Waite_Smith_tarot_deck%29.png
+
+7.webp — O Carro
+https://commons.wikimedia.org/wiki/File%3AThe_Chariot_%28Rider-Waite_Smith_tarot_deck%29.png
+
+8.webp — A Força
+https://commons.wikimedia.org/wiki/File%3AStrength_%28Rider-Waite_Smith_tarot_deck%29.png
+
+9.webp — O Eremita
+https://commons.wikimedia.org/wiki/File%3AThe_Hermit_%28Rider-Waite_Smith_tarot_deck%29.png
+
+10.webp — A Roda da Fortuna
+https://commons.wikimedia.org/wiki/File%3AWheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png
+
+11.webp — A Justiça
+https://commons.wikimedia.org/wiki/File%3AJustice_%28Rider-Waite_Smith_tarot_deck%29.png
+
+12.webp — O Enforcado
+https://commons.wikimedia.org/wiki/File%3AThe_Hanged_Man_%28Rider-Waite_Smith_tarot_deck%29.png
+
+13.webp — A Morte
+https://commons.wikimedia.org/wiki/File%3ADeath_%28Rider-Waite_Smith_tarot_deck%29.png
+
+14.webp — A Temperança
+https://commons.wikimedia.org/wiki/File%3ATemperance_%28Rider-Waite_Smith_tarot_deck%29.png
+
+15.webp — O Diabo
+https://commons.wikimedia.org/wiki/File%3AThe_Devil_%28Rider-Waite_Smith_tarot_deck%29.png
+
+16.webp — A Torre
+https://commons.wikimedia.org/wiki/File%3AThe_Tower_%28Rider-Waite_Smith_tarot_deck%29.png
+
+17.webp — A Estrela
+https://commons.wikimedia.org/wiki/File%3AThe_Star_%28Rider-Waite_Smith_tarot_deck%29.png
+
+18.webp — A Lua
+https://commons.wikimedia.org/wiki/File%3AThe_Moon_%28Rider-Waite_Smith_tarot_deck%29.png
+
+19.webp — O Sol
+https://commons.wikimedia.org/wiki/File%3AThe_Sun_%28Rider-Waite_Smith_tarot_deck%29.png
+
+20.webp — O Julgamento
+https://commons.wikimedia.org/wiki/File%3AJudgement_%28Rider-Waite_Smith_tarot_deck%29.png
+
+21.webp — O Mundo
+https://commons.wikimedia.org/wiki/File%3AThe_World_%28Rider-Waite_Smith_tarot_deck%29.png
+
+22.webp — Ás de Paus
+https://commons.wikimedia.org/wiki/File%3AAce_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+23.webp — Dois de Paus
+https://commons.wikimedia.org/wiki/File%3ATwo_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+24.webp — Três de Paus
+https://commons.wikimedia.org/wiki/File%3AThree_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+25.webp — Quatro de Paus
+https://commons.wikimedia.org/wiki/File%3AFour_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+26.webp — Cinco de Paus
+https://commons.wikimedia.org/wiki/File%3AFive_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+27.webp — Seis de Paus
+https://commons.wikimedia.org/wiki/File%3ASix_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+28.webp — Sete de Paus
+https://commons.wikimedia.org/wiki/File%3ASeven_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+29.webp — Oito de Paus
+https://commons.wikimedia.org/wiki/File%3AEight_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+30.webp — Nove de Paus
+https://commons.wikimedia.org/wiki/File%3ANine_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+31.webp — Dez de Paus
+https://commons.wikimedia.org/wiki/File%3ATen_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+32.webp — Pajem de Paus
+https://commons.wikimedia.org/wiki/File%3APage_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+33.webp — Cavaleiro de Paus
+https://commons.wikimedia.org/wiki/File%3AKnight_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+34.webp — Rainha de Paus
+https://commons.wikimedia.org/wiki/File%3AQueen_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+35.webp — Rei de Paus
+https://commons.wikimedia.org/wiki/File%3AKing_of_Wands_%28Rider-Waite_Smith_tarot_deck%29.png
+
+36.webp — Ás de Copas
+https://commons.wikimedia.org/wiki/File%3AAce_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+37.webp — Dois de Copas
+https://commons.wikimedia.org/wiki/File%3ATwo_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+38.webp — Três de Copas
+https://commons.wikimedia.org/wiki/File%3AThree_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+39.webp — Quatro de Copas
+https://commons.wikimedia.org/wiki/File%3AFour_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+40.webp — Cinco de Copas
+https://commons.wikimedia.org/wiki/File%3AFive_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+41.webp — Seis de Copas
+https://commons.wikimedia.org/wiki/File%3ASix_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+42.webp — Sete de Copas
+https://commons.wikimedia.org/wiki/File%3ASeven_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+43.webp — Oito de Copas
+https://commons.wikimedia.org/wiki/File%3AEight_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+44.webp — Nove de Copas
+https://commons.wikimedia.org/wiki/File%3ANine_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+45.webp — Dez de Copas
+https://commons.wikimedia.org/wiki/File%3ATen_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+46.webp — Pajem de Copas
+https://commons.wikimedia.org/wiki/File%3APage_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+47.webp — Cavaleiro de Copas
+https://commons.wikimedia.org/wiki/File%3AKnight_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+48.webp — Rainha de Copas
+https://commons.wikimedia.org/wiki/File%3AQueen_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+49.webp — Rei de Copas
+https://commons.wikimedia.org/wiki/File%3AKing_of_Cups_%28Rider-Waite_Smith_tarot_deck%29.png
+
+50.webp — Ás de Espadas
+https://commons.wikimedia.org/wiki/File%3AOne_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+51.webp — Dois de Espadas
+https://commons.wikimedia.org/wiki/File%3ATwo_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+52.webp — Três de Espadas
+https://commons.wikimedia.org/wiki/File%3AThree_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+53.webp — Quatro de Espadas
+https://commons.wikimedia.org/wiki/File%3AFour_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+54.webp — Cinco de Espadas
+https://commons.wikimedia.org/wiki/File%3AFive_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+55.webp — Seis de Espadas
+https://commons.wikimedia.org/wiki/File%3ASix_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+56.webp — Sete de Espadas
+https://commons.wikimedia.org/wiki/File%3ASeven_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+57.webp — Oito de Espadas
+https://commons.wikimedia.org/wiki/File%3AEight_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+58.webp — Nove de Espadas
+https://commons.wikimedia.org/wiki/File%3ANine_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+59.webp — Dez de Espadas
+https://commons.wikimedia.org/wiki/File%3ATen_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+60.webp — Pajem de Espadas
+https://commons.wikimedia.org/wiki/File%3APage_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+61.webp — Cavaleiro de Espadas
+https://commons.wikimedia.org/wiki/File%3AKnight_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+62.webp — Rainha de Espadas
+https://commons.wikimedia.org/wiki/File%3AQueen_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+63.webp — Rei de Espadas
+https://commons.wikimedia.org/wiki/File%3AKing_of_Swords_%28Rider-Waite_Smith_tarot_deck%29.png
+
+64.webp — Ás de Ouros
+https://commons.wikimedia.org/wiki/File%3AOne_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+65.webp — Dois de Ouros
+https://commons.wikimedia.org/wiki/File%3ATwo_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+66.webp — Três de Ouros
+https://commons.wikimedia.org/wiki/File%3AThree_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+67.webp — Quatro de Ouros
+https://commons.wikimedia.org/wiki/File%3AFour_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+68.webp — Cinco de Ouros
+https://commons.wikimedia.org/wiki/File%3AFive_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+69.webp — Seis de Ouros
+https://commons.wikimedia.org/wiki/File%3ASix_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+70.webp — Sete de Ouros
+https://commons.wikimedia.org/wiki/File%3ASeven_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+71.webp — Oito de Ouros
+https://commons.wikimedia.org/wiki/File%3AEight_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+72.webp — Nove de Ouros
+https://commons.wikimedia.org/wiki/File%3ANine_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+73.webp — Dez de Ouros
+https://commons.wikimedia.org/wiki/File%3ATen_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+74.webp — Pajem de Ouros
+https://commons.wikimedia.org/wiki/File%3APage_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+75.webp — Cavaleiro de Ouros
+https://commons.wikimedia.org/wiki/File%3AKnight_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+76.webp — Rainha de Ouros
+https://commons.wikimedia.org/wiki/File%3AQueen_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png
+
+77.webp — Rei de Ouros
+https://commons.wikimedia.org/wiki/File%3AKing_of_Pentacles_%28Rider-Waite_Smith_tarot_deck%29.png

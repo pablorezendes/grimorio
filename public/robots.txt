@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grimorio.tarotdajhu.com.br/sitemap.xml

@@ -1,0 +1,16 @@
+node_modules
+dist
+.work
+Tarot da Jhu.html
+grimorio-tarotdajhu.tar.gz
+*.local
+*.log
+.DS_Store
+*.docx
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dat
+*.wav

@@ -1,0 +1,38 @@
+name: grimorio-tarotdajhu
+
+services:
+  grimorio-tarotdajhu:
+    build:
+      context: .
+    image: grimorio-tarotdajhu:latest
+    container_name: grimorio-tarotdajhu
+    restart: unless-stopped
+    expose:
+      - "80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/index.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.services.grimorio-tarotdajhu.loadbalancer.server.port=80"
+      - "traefik.http.routers.grimorio-tarotdajhu.rule=Host(`grimorio.tarotdajhu.com.br`)"
+      - "traefik.http.routers.grimorio-tarotdajhu.entrypoints=websecure"
+      - "traefik.http.routers.grimorio-tarotdajhu.service=grimorio-tarotdajhu"
+      - "traefik.http.routers.grimorio-tarotdajhu.tls=true"
+      - "traefik.http.routers.grimorio-tarotdajhu.tls.certresolver=le"
+      - "traefik.http.routers.grimorio-tarotdajhu-web.rule=Host(`grimorio.tarotdajhu.com.br`)"
+      - "traefik.http.routers.grimorio-tarotdajhu-web.entrypoints=web"
+      - "traefik.http.routers.grimorio-tarotdajhu-web.service=grimorio-tarotdajhu"
+      - "traefik.http.routers.grimorio-tarotdajhu-web.middlewares=grimorio-tarotdajhu-redirect"
+      - "traefik.http.middlewares.grimorio-tarotdajhu-redirect.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.grimorio-tarotdajhu-redirect.redirectscheme.permanent=true"
+
+networks:
+  traefik:
+    external: true
